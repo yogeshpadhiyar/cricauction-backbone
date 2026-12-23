@@ -1,0 +1,16 @@
+package com.cricauction.modules.attendance.dto.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class PlayerRsvpRequest {
+    @NotBlank(message = "RSVP status is required (AVAILABLE, UNAVAILABLE, TENTATIVE)")
+    private String status;
+
+    private String note;
+}

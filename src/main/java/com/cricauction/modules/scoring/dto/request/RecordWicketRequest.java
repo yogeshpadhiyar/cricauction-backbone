@@ -1,0 +1,40 @@
+package com.cricauction.modules.scoring.dto.request;
+
+import com.cricauction.modules.scoring.dto.DismissalDto;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class RecordWicketRequest {
+    @NotNull(message = "Innings number is required")
+    @Min(value = 1, message = "Innings must be at least 1")
+    private Integer inningsNumber;
+
+    @NotNull(message = "Over number is required")
+    @Min(value = 0, message = "Over number must be 0 or greater")
+    private Integer overNumber;
+
+    @NotNull(message = "Ball number in over is required")
+    @Min(value = 1, message = "Ball number must be at least 1")
+    private Integer ballNumberInOver;
+
+    @NotBlank(message = "Bowler ID is required")
+    private String bowlerId;
+
+    @NotBlank(message = "Striker ID is required")
+    private String strikerId;
+
+    @NotBlank(message = "Non-striker ID is required")
+    private String nonStrikerId;
+
+    @NotNull(message = "Dismissal details required")
+    private DismissalDto dismissal;
+
+    private String nextBatsmanId;
+}

@@ -58,4 +58,11 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
            "AND m.status = com.cricauction.modules.match.entity.enums.MatchStatus.UPCOMING " +
            "ORDER BY m.scheduledAt ASC")
     List<Match> findUpcomingByTeamIds(@Param("teamIds") List<Long> teamIds);
+
+    @Query("SELECT m FROM Match m " +
+           "JOIN FETCH m.team1 " +
+           "JOIN FETCH m.team2 " +
+           "WHERE m.team1.id = :teamId OR m.team2.id = :teamId " +
+           "ORDER BY m.scheduledAt DESC")
+    List<Match> findRecentMatchesByTeamId(@Param("teamId") Long teamId);
 }
